@@ -3,6 +3,8 @@
 - apiAdvice와 advice 메서드는 BindingResult 객체를 확인하고 유효성 검사 오류가 발생하면 커스텀 예외를 던집니다. 
 - 이를 통해 유효성 검사를 자동화하고 오류를 처리합니다.
 
+
+
 #### :computer: CODE
 - ValidationAdvice.java
 
