@@ -1,9 +1,9 @@
-#### :pushpin: AOP를 이용하여 유효성 검사 자동화
+## :pushpin: AOP를 이용하여 유효성 검사 자동화
 - 스프링 AOP를 사용하여 API 및 웹 컨트롤러 메서드 호출 전후에 유효성 검사를 수행하는 클래스인 ValidationAdvice를 나타냅니다. 
 - apiAdvice와 advice 메서드는 BindingResult 객체를 확인하고 유효성 검사 오류가 발생하면 커스텀 예외를 던집니다. 
 - 이를 통해 유효성 검사를 자동화하고 오류를 처리합니다.
 
-### :computer: CODE
+#### :computer: CODE
 - ValidationAdvice.java
 
 
