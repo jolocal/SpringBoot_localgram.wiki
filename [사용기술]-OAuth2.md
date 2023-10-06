@@ -314,7 +314,6 @@ public class OAuth2DetailsService extends DefaultOAuth2UserService {
 
 
 #### :heavy_check_mark: auth
-- 기본 로그인과 소셜 로그인 세션 통합 관리
 
 
 <details>
