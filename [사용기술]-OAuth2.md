@@ -67,7 +67,7 @@
 </details>
 
 
-#### :computer: MODEL
+#### :computer: Model
 
 <details>
 <summary>OAuth2UserInfo.java</summary>
@@ -241,6 +241,10 @@ public class NaverUserInfo implements OAuth2UserInfo{
 ```
 
 </details>
+
+
+#### :computer: Service
+
 
 <details>
 <summary>OAuth2DetailsService.java</summary>
