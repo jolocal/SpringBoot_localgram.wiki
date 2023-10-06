@@ -3,7 +3,7 @@
 - 클라이언트에게 응답할때는 script를 리턴하고, Ajax 통신을 할땐 공통응답DTO를 리턴합니다.
 
 
-#### :computer: CODE
+### :computer: CODE
 
 <details>
 <summary>application.yml</summary>
@@ -65,6 +65,9 @@
 ```
 
 </details>
+
+
+#### :computer: MODEL
 
 <details>
 <summary>OAuth2UserInfo.java</summary>
@@ -240,18 +243,69 @@ public class NaverUserInfo implements OAuth2UserInfo{
 </details>
 
 <details>
-<summary>Script.java</summary>
+<summary>OAuth2DetailsService.java</summary>
 
 ```
-public class Script {
+@RequiredArgsConstructor
+@Service
+@Slf4j
+public class OAuth2DetailsService extends DefaultOAuth2UserService {
 
-    public static String back(String msg){
-        StringBuffer sb = new StringBuffer();
-        sb.append("<script>");
-        sb.append("alert('"+msg+"');");
-        sb.append("history.back();");
-        sb.append("</script>");
-        return sb.toString();
+    private final UserRepository userRepository;
+
+    @Override
+    public OAuth2User loadUser(OAuth2UserRequest userRequest) throws OAuth2AuthenticationException {
+
+        OAuth2User oAuth2User = super.loadUser(userRequest);
+
+        // 사용자 정보 불러오기
+        Map<String,Object> userInfo = oAuth2User.getAttributes();
+
+        OAuth2UserInfo oAuth2UserInfo = null;
+        if (userRequest.getClientRegistration().getRegistrationId().equals("facebook")){
+            log.info("페이스북 로그인 요청");
+            oAuth2UserInfo = new FacebookUserInfo(oAuth2User.getAttributes());
+        }
+        if (userRequest.getClientRegistration().getRegistrationId().equals("google")){
+            log.info("구글 로그인 요청");
+            log.info("userInfo:{}",userInfo);
+            oAuth2UserInfo = new GoogleUserInfo(oAuth2User.getAttributes());
+        }
+        if (userRequest.getClientRegistration().getRegistrationId().equals("naver")){
+            log.info("네이버 로그인 요청");
+            log.info("userInfo:{}",userInfo);
+            oAuth2UserInfo = new NaverUserInfo((Map<String, Object>) oAuth2User.getAttributes().get("response"));
+        }
+        if (userRequest.getClientRegistration().getRegistrationId().equals("kakao")){
+            log.info("카카오 로그인 요청");
+            log.info("userInfo:{}",userInfo);
+            oAuth2UserInfo = new KakaoUserInfo(oAuth2User.getAttributes());
+        }
+
+        String username = oAuth2UserInfo.getProvider() + oAuth2UserInfo.getUsername();
+        String password = new BCryptPasswordEncoder().encode(UUID.randomUUID().toString());
+        String email = oAuth2UserInfo.getEmail();
+        String name = oAuth2UserInfo.getName();
+
+
+        User userEntity = userRepository.findByUsername(username);
+
+        // 최초 로그인
+        if (userEntity == null){
+
+            User user = User.builder()
+                    .username(username)
+                    .password(password)
+                    .email(email)
+                    .name(name)
+                    .role("ROLE_USER")
+                    .build();
+
+            return new PrincipalDetails(userRepository.save(user), oAuth2User.getAttributes());
+
+        } else {
+            return new PrincipalDetails(userEntity, oAuth2User.getAttributes());
+        }
     }
 }
 ```
