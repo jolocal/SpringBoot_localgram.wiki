@@ -7,6 +7,7 @@
 
 <details>
 <summary>application.yml</summary>
+
 ```
     oauth2:
       client:
@@ -62,6 +63,7 @@
             user-info-uri: https://kapi.kakao.com/v2/user/me
             user-name-attribute: id # 받을 데이터의 최상위 키 값
 ```
+
 </details>
 
 <details>
