@@ -65,7 +65,7 @@
 </details>
 
 
-#### :computer: model
+#### :heavy_check_mark: model
 
 <details>
 <summary>OAuth2UserInfo.java</summary>
@@ -241,7 +241,7 @@ public class NaverUserInfo implements OAuth2UserInfo{
 </details>
 
 
-#### :computer: service
+#### :heavy_check_mark: service
 
 <details>
 <summary>OAuth2DetailsService.java</summary>
@@ -313,7 +313,7 @@ public class OAuth2DetailsService extends DefaultOAuth2UserService {
 </details>
 
 
-#### :computer: auth
+#### :heavy_check_mark: auth
 - 기본 로그인과 소셜 로그인 세션 통합 관리
 
 
