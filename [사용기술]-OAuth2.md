@@ -1,10 +1,8 @@
 # :pushpin: OAuth2
-- 
-- 클라이언트에게 응답할때는 script를 리턴하고, Ajax 통신을 할땐 공통응답DTO를 리턴합니다.
 
 
 ### :computer: CODE
-
+---
 <details>
 <summary>application.yml</summary>
 
