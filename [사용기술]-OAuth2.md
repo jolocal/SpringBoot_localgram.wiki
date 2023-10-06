@@ -6,6 +6,65 @@
 #### :computer: CODE
 
 <details>
+<summary>application.yml</summary>
+```
+    oauth2:
+      client:
+        registration:
+          facebook:
+            client-id: 
+            client-secret: 
+            scope:
+              - public_profile
+              - email
+
+          google:
+            client-id: 
+            client-secret: 
+            scope:
+              - profile
+              - email
+
+          naver:
+            client-id: 
+            client-secret: 
+            scope:
+              - name
+              - email
+            client-name: Naver
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8080/login/oauth2/code/naver
+
+          kakao:
+            client-id: 
+            client-secret: 
+            scope:
+              - profile_nickname
+              - account_email
+            client-name: Kakao
+            authorization-grant-type: authorization_code
+            redirect-uri: http://localhost:8080/login/oauth2/code/kakao
+            client-authentication-method: post
+
+
+        # oauth2는 naver 지원x provicer 작성 필요
+        provider:
+          # 아래의 링크들은 네이버 로그인 개발 가이드에 있다.
+          naver:
+            authorization-uri: https://nid.naver.com/oauth2.0/authorize
+            token-uri: https://nid.naver.com/oauth2.0/token
+            user-info-uri: https://openapi.naver.com/v1/nid/me
+            user-name-attribute: response # 회원정보를 json 타입의 response 키 값으로 리턴받음
+
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id # 받을 데이터의 최상위 키 값
+```
+</details>
+
+<details>
 <summary>OAuth2UserInfo.java</summary>
 
 ```
