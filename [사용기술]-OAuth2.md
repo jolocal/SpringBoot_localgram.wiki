@@ -5,7 +5,7 @@
 
 
 ### :computer: CODE
-
+#### :heavy_check_mark: config
 <details>
 <summary>SecurityConfig.java</summary>
 
